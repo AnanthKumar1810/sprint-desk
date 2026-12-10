@@ -1,5 +1,11 @@
 # SprintDesk
 
+## Review the project
+
+**Review a small sprint from intake to completion.** Follow the app and database setup. Create a local account, add a work item and move it between statuses to inspect the board and saved workflow.
+
+[Run the app](#run) · [Verification](VERIFICATION.md)
+
 A focused issue board for small student software teams. Create a workspace, add existing users as teammates or viewers, triage reports, and move work through an explicit review process.
 
 **Implemented, locally verified, and packaged for configuration/deployment. No deployment or GitHub push has been performed for this project.**
