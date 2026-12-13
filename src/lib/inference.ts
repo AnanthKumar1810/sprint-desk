@@ -7,15 +7,15 @@ export const suggestionSchema = z.strictObject({
 export type Suggestion = z.infer<typeof suggestionSchema>;
 export function rules(title: string, description: string): Suggestion {
   const text = (title + " " + description).toLowerCase();
-  const urgent = /data loss|security breach|production down|outage/.test(text);
-  const bug = /bug|crash|error|broken|fails|failure/.test(text);
-  const docs = /readme|documentation|docs|guide/.test(text);
+  const urgent = /\b(?:data loss|security breach|production down|outages?)\b/.test(text);
+  const bug = /\b(?:bugs?|crash(?:es|ed|ing)?|errors?|broken|fail(?:s|ed|ing|ures?)?)\b/.test(text);
+  const docs = /\b(?:readme|documentation|docs|guides?)\b/.test(text);
   return {
     category: bug
       ? "bug"
       : docs
         ? "documentation"
-        : /add |new |support /.test(text)
+        : /\b(?:add|new|support)\b/.test(text)
           ? "feature"
           : "improvement",
     priority: urgent ? "P0" : bug ? "P1" : docs ? "P3" : "P2",
